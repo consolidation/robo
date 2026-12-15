@@ -85,21 +85,21 @@ class FilesystemStack extends StackBasedTask implements BuilderAwareInterface
     /**
      * @param string|string[]|\Traversable $file
      * @param string $group
-     * @param bool $recursive
+     * @param bool|null $recursive
      */
     protected function _chgrp($file, $group, $recursive = null)
     {
-        $this->fs->chgrp($file, $group, $recursive);
+        $this->fs->chgrp($file, $group, $recursive ?? false);
     }
 
     /**
      * @param string|string[]|\Traversable $file
      * @param string $user
-     * @param bool $recursive
+     * @param bool|null $recursive
      */
     protected function _chown($file, $user, $recursive = null)
     {
-        $this->fs->chown($file, $user, $recursive);
+        $this->fs->chown($file, $user, $recursive ?? false);
     }
 
     /**
